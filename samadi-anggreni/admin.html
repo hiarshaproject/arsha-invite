@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Raka &amp; Ayunda RSVP Manager</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232D3425'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23D4BA8A' stroke-width='1.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23FAF7F2'%3ER%26amp;A%3C/text%3E%3C/svg%3E">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/ornaments.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <header class="admin-header">
+    <div class="admin-header__inner">
+      <div>
+        <div class="admin-header__sub">Modern Balinese Luxury • Management Console</div>
+        <h1 class="admin-header__title">RSVP Dashboard &amp; QR Invitation Studio</h1>
+      </div>
+      <div class="admin-header__actions">
+        <a href="index.html" class="btn btn--outline-gold btn--sm">Lihat Undangan</a>
+        <button type="button" id="exportExcelBtn" class="btn btn--gold btn--sm">Export Excel (.xls)</button>
+        <button type="button" id="exportCsvBtn" class="btn btn--outline-gold btn--sm">Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- KPI Summary -->
+    <section class="kpi-grid" aria-label="Ringkasan RSVP">
+      <article class="kpi-card">
+        <div class="kpi-card__label">Total Konfirmasi</div>
+        <div id="kpiTotal" class="kpi-card__value">0</div>
+        <div class="kpi-card__note">Tamu yang telah mengisi RSVP</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-card__label">Konfirmasi Hadir</div>
+        <div id="kpiHadir" class="kpi-card__value">0</div>
+        <div class="kpi-card__note">Respon kehadiran positif</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-card__label">Estimasi Total Kursi</div>
+        <div id="kpiSeats" class="kpi-card__value">0</div>
+        <div class="kpi-card__note">Total jumlah orang yang hadir</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-card__label">Berhalangan Hadir</div>
+        <div id="kpiTidak" class="kpi-card__value">0</div>
+        <div class="kpi-card__note">Tetap mengirimkan doa restu</div>
+      </article>
+    </section>
+
+    <!-- RSVP & Guest Wishes Table -->
+    <section class="admin-panel">
+      <div class="admin-panel__head">
+        <div>
+          <h2 class="admin-panel__title">Data RSVP &amp; Ucapan Tamu</h2>
+          <p class="muted-text">Data tersimpan di localStorage (demo) atau siap dihubungkan ke database melalui <code>js/config.js</code>.</p>
+        </div>
+        <div class="admin-toolbar">
+          <input id="searchInput" class="field__input" type="search" placeholder="Cari nama, kode, atau ucapan...">
+          <select id="statusFilter" class="field__select">
+            <option value="all">Semua Status</option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+          <button type="button" id="resetDemoBtn" class="btn btn--outline btn--sm">Reset Demo</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Nama &amp; Kode</th>
+              <th>Status</th>
+              <th>Jumlah</th>
+              <th>Ucapan &amp; Doa</th>
+              <th>Waktu</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="rsvpTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Personalized URL & QR Code Generator -->
+    <section class="admin-panel">
+      <div class="admin-panel__head">
+        <div>
+          <h2 class="admin-panel__title">Personalized Link &amp; QR Code Generator</h2>
+          <p class="muted-text">Buat link undangan khusus dengan nama tamu dan QR Code eksklusif untuk dibagikan melalui WhatsApp atau kartu cetak.</p>
+        </div>
+      </div>
+
+      <div class="qr-builder-grid">
+        <div style="display:flex;flex-direction:column;gap:1.15rem;">
+          <div class="field">
+            <label class="field__label" for="qrBaseUrl">Domain / URL Undangan</label>
+            <input id="qrBaseUrl" class="field__input" type="url" placeholder="https://raka-ayunda.com/index.html">
+          </div>
+          <div class="field">
+            <label class="field__label" for="qrGuestInput">Nama Tamu Undangan</label>
+            <input id="qrGuestInput" class="field__input" type="text" value="Bapak & Ibu Dr. Wayan Sudirman" placeholder="Contoh: Nadia & Pratama">
+          </div>
+          <div class="field">
+            <span class="field__label">Link Undangan Personal</span>
+            <div id="generatedUrl" class="generated-url-box"></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <button type="button" id="copyGenUrlBtn" class="btn btn--primary btn--sm">Salin Link</button>
+            <button type="button" id="copyWaMsgBtn" class="btn btn--gold btn--sm">Salin Pesan WhatsApp</button>
+            <button type="button" id="downloadQrSvgBtn" class="btn btn--outline btn--sm">Download QR (.svg)</button>
+          </div>
+        </div>
+
+        <div class="qr-output-box">
+          <div id="adminQrSvgBox"></div>
+          <div id="adminQrCodeLabel" class="qr-code-id" style="margin-bottom:0.25rem;">RA-2027-0000</div>
+          <p class="muted-text" style="font-size:0.76rem;">Scan QR dengan kamera smartphone untuk langsung membuka undangan personal.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

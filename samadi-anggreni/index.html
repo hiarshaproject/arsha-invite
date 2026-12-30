@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- Primary SEO -->
+  <title>Made &amp; Ni Luh — The Wedding | Modern Balinese Luxury Invitation</title>
+  <meta name="description" content="Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam perayaan pernikahan Made Samadi Wicaksana &amp; Ni Luh Anggreni di Denpasar, Bali.">
+  <meta name="keywords" content="wedding invitation, bali wedding, modern balinese luxury, made ni luh wedding, undangan pernikahan digital">
+  <meta name="theme-color" content="#FAF7F2">
+  <link rel="icon" type="image/png" href="assets/images/icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Open Graph / WhatsApp / Facebook / Instagram Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Wedding of Made &amp; Ni Luh — Denpasar, Bali">
+  <meta property="og:description" content="Saturday, 14 August 2027 • Sayan Valley Pavilion, Denpasar, Bali. Ketuk untuk membuka undangan digital personal Anda.">
+  <meta property="og:image" content="assets/images/hero-prewedding.jpg">
+  <meta property="og:locale" content="id_ID">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Wedding of Made &amp; Ni Luh">
+  <meta name="twitter:description" content="Modern Balinese Luxury Wedding Invitation • Saturday, 14 August 2027, Denpasar, Bali.">
+  <meta name="twitter:image" content="assets/images/hero-prewedding.jpg">
+
+  <!-- Fonts: Elegant Editorial Serif + Modern Sans-Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/ornaments.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="cover-locked">
+
+  <!-- Subtle Floating Champagne Dust & Balinese Frangipani Petals -->
+  <div id="floatingOrnaments" class="floating-ornaments" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. OPENING PAGE — Full-Screen Prewedding Video / Cinematic Cover
+       ===================================================================== -->
+  <div id="openingCover" class="opening" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+    <div class="opening__media">
+      <!-- Fallback poster dengan gerakan sinematik Ken Burns -->
+      <img id="openingPoster" class="opening__poster" src="assets/images/hero-prewedding.jpg" alt="Made and Ni Luh prewedding at Denpasar pavilion">
+      <!-- Video prewedding (aktif otomatis jika enableVideoFile = true di js/config.js) -->
+      <video id="openingVideo" class="opening__video" autoplay muted loop playsinline poster="assets/images/hero-prewedding.jpg" aria-hidden="true"></video>
+    </div>
+    <div class="opening__overlay"></div>
+
+    <div class="opening__frame" data-ornament="corners">
+      <div class="opening__top">
+        <div class="bali-monogram bali-monogram--light" data-bind="monogram">M &amp; N</div>
+        <span class="opening__kicker">The Wedding Celebration Of</span>
+      </div>
+
+      <div class="opening__center">
+        <h1 class="opening__names">
+          <span data-bind="groomFirst">Made</span>
+          <span class="opening__amp">&amp;</span>
+          <span data-bind="brideFirst">Ni Luh</span>
+        </h1>
+        <div class="ornament-divider ornament-divider--light" data-ornament="divider"></div>
+        <p class="opening__date">
+          <span data-bind="displayDate">Saturday, 14 August 2027</span> &bull; <span data-bind="displayLocationShort">Denpasar, Bali</span>
+        </p>
+      </div>
+
+      <div class="opening__guest-wrap">
+        <span class="opening__guest-label">Kepada Yth. Bapak / Ibu / Saudara / i</span>
+        <div id="openingGuestName" class="opening__guest-name">Tamu Undangan</div>
+        <div class="opening__actions">
+          <button type="button" id="openInvitationBtn" class="btn btn--gold btn--shimmer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Open Invitation
+          </button>
+          <span class="opening__hint">Mohon aktifkan audio untuk pengalaman terbaik</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY MINIMAL NAVIGATION (Appears after opening cover)
+       ===================================================================== -->
+  <header id="siteNav" class="site-nav">
+    <a href="#hero" class="site-nav__brand" data-bind="monogram">M &amp; N</a>
+    <nav aria-label="Primary Navigation">
+      <ul class="site-nav__links">
+        <li><a class="site-nav__link" href="#couple">Couple</a></li>
+        <li><a class="site-nav__link" href="#story">Story</a></li>
+        <li><a class="site-nav__link" href="#event">Event</a></li>
+        <li><a class="site-nav__link" href="#gallery">Gallery</a></li>
+        <li><a class="site-nav__link" href="#location">Location</a></li>
+        <li><a class="site-nav__link" href="#rsvp">RSVP</a></li>
+        <li><a class="site-nav__link" href="#gift">Gift</a></li>
+      </ul>
+    </nav>
+    <div class="site-nav__right">
+      <button type="button" class="nav-qr-btn" data-open-qr aria-label="Open QR Guest Pass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2v1h-2zM20 14h1v2h-1z"/></svg>
+        <span>QR Pass</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Music Play/Pause & Scroll-to-Top -->
+  <div id="floatingControls" class="floating-controls">
+    <button type="button" id="scrollTopBtn" class="control-top-btn" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+    <button type="button" id="audioToggleBtn" class="audio-btn" aria-label="Play background music" aria-pressed="false">
+      <svg class="audio-icon--disc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="2.6"/>
+        <path d="M12 3a9 9 0 0 1 6.36 2.64" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <main>
+    <!-- ===================================================================
+         EDITORIAL HERO (Parallax)
+         =================================================================== -->
+    <section id="hero" class="hero">
+      <div id="heroBg" class="hero__bg" data-parallax="0.18"></div>
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <span class="eyebrow eyebrow--light" data-reveal="fade">The Wedding Of</span>
+        <h2 class="hero__title" data-reveal style="--reveal-delay:120ms">
+          <span data-bind="groomFirst">Made</span>
+          <span class="opening__amp">&amp;</span>
+          <span data-bind="brideFirst">Ni Luh</span>
+        </h2>
+        <p class="hero__subtitle" data-reveal style="--reveal-delay:220ms">
+          Two souls united beneath the serene golden skies of Denpasar, Bali.
+        </p>
+        <div class="hero__meta" data-reveal style="--reveal-delay:320ms">
+          <span data-bind="displayDateShort">14 . 08 . 2027</span>
+          <span class="hero__meta-dot"></span>
+          <span data-bind="displayLocationShort">Denpasar, Bali</span>
+        </div>
+        <a href="#quote" class="hero__scroll" aria-label="Scroll down">
+          <span>Scroll</span>
+          <span class="hero__scroll-line"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BALINESE BLESSING / QUOTE BAND
+         =================================================================== -->
+    <section id="quote" class="quote-band">
+      <span class="ornament-watermark ornament-watermark--center" data-ornament="mandala"></span>
+      <div class="container">
+        <div class="quote-band__inner" data-reveal>
+          <div class="ornament-divider" data-ornament="divider"></div>
+          <p id="quoteGreeting" class="quote-band__greeting">Om Swastiastu</p>
+          <blockquote id="quoteText" class="quote-band__text"></blockquote>
+          <cite id="quoteSource" class="quote-band__source"></cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. BRIDE & GROOM
+         =================================================================== -->
+    <section id="couple" class="section section--ivory">
+      <span class="ornament-watermark ornament-watermark--top-left" data-ornament="mandala"></span>
+      <span class="ornament-watermark ornament-watermark--bottom-right" data-ornament="mandala"></span>
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <span class="eyebrow">The Happy Couple</span>
+          <h2 class="heading-lg">Bride &amp; Groom</h2>
+          <p class="lead-text">Dengan memohon rahmat dan restu Tuhan Yang Maha Esa, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri momen bahagia kami.</p>
+          <div class="ornament-divider" data-ornament="divider"></div>
+        </header>
+
+        <div class="couple-grid">
+          <article id="groomCard" class="couple-card"></article>
+
+          <div class="couple-ampersand" data-reveal="fade" aria-hidden="true">
+            <span class="couple-ampersand__line"></span>
+            <span class="couple-ampersand__symbol">&amp;</span>
+            <span class="couple-ampersand__line"></span>
+          </div>
+
+          <article id="brideCard" class="couple-card"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. OUR LOVE STORY (Scroll-Triggered Timeline)
+         =================================================================== -->
+    <section id="story" class="section section--beige">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <span class="eyebrow">How It All Began</span>
+          <h2 class="heading-lg">Our Love Story</h2>
+          <p class="lead-text">Setiap pertemuan memiliki waktunya sendiri. Inilah potongan perjalanan yang membawa kami hingga hari istimewa ini.</p>
+          <div class="ornament-divider" data-ornament="divider"></div>
+        </header>
+
+        <div id="loveStoryTimeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. WEDDING EVENT & COUNTDOWN
+         =================================================================== -->
+    <section id="event" class="section section--olive">
+      <span class="ornament-watermark ornament-watermark--center" data-ornament="mandala" style="opacity:0.06;"></span>
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <span class="eyebrow eyebrow--light">Save The Date</span>
+          <h2 class="heading-lg">Wedding Event</h2>
+          <p class="lead-text">Suatu kehormatan bagi kami untuk berbagi kehangatan, doa, dan perayaan penuh makna bersama orang-orang tercinta.</p>
+          <div class="ornament-divider ornament-divider--light" data-ornament="divider"></div>
+        </header>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-wrap" data-reveal="scale">
+          <p class="countdown-label">Counting Down To Our Forever</p>
+          <div class="countdown-grid">
+            <div class="countdown-box">
+              <span id="cdDays" class="countdown-num">00</span>
+              <span class="countdown-unit">Days</span>
+            </div>
+            <div class="countdown-box">
+              <span id="cdHours" class="countdown-num">00</span>
+              <span class="countdown-unit">Hours</span>
+            </div>
+            <div class="countdown-box">
+              <span id="cdMinutes" class="countdown-num">00</span>
+              <span class="countdown-unit">Minutes</span>
+            </div>
+            <div class="countdown-box">
+              <span id="cdSeconds" class="countdown-num">00</span>
+              <span class="countdown-unit">Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="eventsGrid" class="events-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. GALLERY (Modern Editorial Layout, Slider & Lightbox)
+         =================================================================== -->
+    <section id="gallery" class="section section--ivory">
+      <div class="container container--wide">
+        <header class="section-header" data-reveal>
+          <span class="eyebrow">Captured Moments</span>
+          <h2 class="heading-lg">Prewedding Gallery</h2>
+          <p class="lead-text">Rangkaian potret ketenangan, kehangatan senja, dan cinta yang kami abadikan di jantung Pulau Bali.</p>
+          <div class="ornament-divider" data-ornament="divider"></div>
+        </header>
+
+        <div class="gallery-controls" data-reveal="fade">
+          <button type="button" class="gallery-tab is-active" data-gallery-tab="all">All Views</button>
+          <button type="button" class="gallery-tab" data-gallery-tab="slider">Slider</button>
+          <button type="button" class="gallery-tab" data-gallery-tab="grid">Gallery Grid</button>
+        </div>
+
+        <!-- Featured Slider -->
+        <div id="gallerySliderWrap" class="gallery-slider" data-reveal>
+          <div id="galleryTrack" class="gallery-slider__track"></div>
+          <button type="button" id="sliderPrev" class="slider-arrow slider-arrow--prev" aria-label="Previous photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" id="sliderNext" class="slider-arrow slider-arrow--next" aria-label="Next photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <div id="galleryDots" class="slider-dots"></div>
+
+        <!-- Asymmetric Editorial Grid -->
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. LOCATION (Google Maps & Navigation)
+         =================================================================== -->
+    <section id="location" class="section section--beige">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <span class="eyebrow">Directions</span>
+          <h2 class="heading-lg">Location &amp; Map</h2>
+          <p class="lead-text">Terletak di kota Denpasar, menghadirkan suasana damai dan eksklusif untuk perayaan intim kita.</p>
+          <div class="ornament-divider" data-ornament="divider"></div>
+        </header>
+
+        <div class="location-grid">
+          <div class="map-frame" data-reveal="left">
+            <iframe
+              id="googleMapFrame"
+              title="Peta Lokasi Pernikahan di Denpasar, Bali"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <aside class="location-card balinese-frame" data-ornament="corners" data-reveal="right">
+            <span class="eyebrow">The Venue</span>
+            <h3 id="locationVenue" class="location-card__venue"></h3>
+            <p id="locationAddress" class="location-card__address"></p>
+            <div id="locationTips" class="location-card__tips"></div>
+            <a id="locationNavBtn" class="btn btn--primary" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Navigate With Google Maps
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. RSVP & GUEST WISHES
+         =================================================================== -->
+    <section id="rsvp" class="section section--ivory">
+      <span class="ornament-watermark ornament-watermark--top-left" data-ornament="mandala"></span>
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <span class="eyebrow">Kindly Respond</span>
+          <h2 class="heading-lg">RSVP &amp; Guest Wishes</h2>
+          <p class="lead-text">Mohon konfirmasi kehadiran Anda paling lambat 2 minggu sebelum acara serta tinggalkan doa restu terbaik untuk kami.</p>
+          <div class="ornament-divider" data-ornament="divider"></div>
+        </header>
+
+        <div class="rsvp-grid">
+          <!-- RSVP Form -->
+          <div class="rsvp-panel balinese-frame" data-ornament="corners" data-reveal="left">
+            <form id="rsvpForm" class="rsvp-form" novalidate>
+              <div class="field">
+                <label class="field__label" for="rsvpName">Nama Lengkap</label>
+                <input id="rsvpName" class="field__input" type="text" placeholder="Masukkan nama Anda" required>
+              </div>
+
+              <div class="field">
+                <span class="field__label">Konfirmasi Kehadiran</span>
+                <div class="attendance-choices">
+                  <div class="attendance-option">
+                    <input type="radio" id="attendYes" name="attendance" value="Hadir" checked>
+                    <label for="attendYes">Akan Hadir</label>
+                  </div>
+                  <div class="attendance-option">
+                    <input type="radio" id="attendNo" name="attendance" value="Tidak Hadir">
+                    <label for="attendNo">Berhalangan</label>
+                  </div>
+                </div>
+              </div>
+
+              <div id="rsvpGuestWrap" class="field">
+                <label class="field__label" for="rsvpGuests">Jumlah Tamu</label>
+                <select id="rsvpGuests" class="field__select">
+                  <option value="1">1 Tamu</option>
+                  <option value="2" selected>2 Tamu</option>
+                  <option value="3">3 Tamu</option>
+                  <option value="4">4 Tamu</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="rsvpMessage">Ucapan &amp; Doa Restu</label>
+                <textarea id="rsvpMessage" class="field__textarea" placeholder="Tuliskan ucapan dan doa terbaik untuk kedua mempelai..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--block">
+                Send RSVP &amp; Wishes
+              </button>
+            </form>
+
+            <div id="rsvpSuccess" class="rsvp-success" role="status">
+              Terima kasih atas konfirmasi dan doa restu Anda. Sampai jumpa di hari bahagia kami!
+            </div>
+          </div>
+
+          <!-- Live Guest Wishes Feed -->
+          <div data-reveal="right">
+            <div class="wishes-header">
+              <h3 class="heading-md">Warm Wishes</h3>
+              <span id="wishesCount" class="wishes-count">0 Ucapan</span>
+            </div>
+            <div id="wishesList" class="wishes-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. WEDDING GIFT
+         =================================================================== -->
+    <section id="gift" class="section section--beige">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <span class="eyebrow">With Gratitude</span>
+          <h2 class="heading-lg">Wedding Gift</h2>
+          <p class="lead-text">Doa restu Anda merupakan karunia terindah bagi kami. Namun apabila Anda ingin memberikan tanda kasih, kami menyediakan informasi berikut dengan penuh rasa terima kasih.</p>
+          <div class="ornament-divider" data-ornament="divider"></div>
+        </header>
+
+        <div id="giftGrid" class="gift-grid"></div>
+
+        <div class="gift-qr-cta" data-reveal>
+          <button type="button" class="btn btn--outline" data-open-qr>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+            Tampilkan QR Code Akses Undangan Saya
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         9. CLOSING PAGE
+         =================================================================== -->
+    <section id="closing" class="closing">
+      <div id="closingBg" class="closing__bg" data-parallax="0.14"></div>
+      <div class="closing__overlay"></div>
+      <div class="closing__content" data-reveal>
+        <div class="bali-monogram bali-monogram--light" data-bind="monogram">R &amp; A</div>
+        <div class="ornament-divider ornament-divider--light" data-ornament="divider"></div>
+        <p id="closingText" class="closing__text"></p>
+        <p id="closingSalutation" class="serif-italic" style="font-size:1.3rem;color:var(--color-gold-light);"></p>
+        <h2 class="closing__names" data-bind="shortNames">Raka &amp; Ayunda</h2>
+        <p class="muted-text" style="color:rgba(250,247,242,0.72);letter-spacing:0.22em;text-transform:uppercase;font-size:0.75rem;">
+          <span data-bind="displayDate">Saturday, 14 August 2027</span> &bull; <span data-bind="hashtags">#RakaAyundaInBali</span>
+        </p>
+
+        <footer class="closing__footer">
+          <span>Om Shanti Shanti Shanti Om</span>
+          <a href="admin.html">Admin Dashboard &amp; QR Generator</a>
+          <a href="https://instagram.com/arshaproject.id" target="_blank" rel="noopener noreferrer">Design By @arshaproject.id</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <button type="button" id="lightboxClose" class="lightbox__close" aria-label="Close lightbox">&times;</button>
+    <button type="button" id="lightboxPrev" class="slider-arrow slider-arrow--prev" aria-label="Previous image">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lightboxImg" class="lightbox__img" src="" alt="">
+      <figcaption class="lightbox__caption">
+        <span id="lightboxTitle"></span>
+        <span id="lightboxCount" class="lightbox__meta"></span>
+      </figcaption>
+    </figure>
+    <button type="button" id="lightboxNext" class="slider-arrow slider-arrow--next" aria-label="Next image">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Digital QR Guest Pass Modal -->
+  <div id="qrModal" class="modal" role="dialog" aria-modal="true" aria-label="QR Code Guest Pass">
+    <div class="modal__card balinese-frame" data-ornament="corners">
+      <button type="button" id="qrModalClose" class="modal__close" aria-label="Close QR Modal">&times;</button>
+      <span class="eyebrow">Digital Access Pass</span>
+      <h3 class="heading-md" style="margin-top:0.5rem;" id="qrGuestName">Tamu Undangan</h3>
+      <p class="muted-text" style="margin-top:0.25rem;">Tunjukkan QR Code ini saat registrasi di lokasi acara.</p>
+      <div id="qrModalPreview" class="qr-preview"></div>
+      <div id="qrGuestCode" class="qr-code-id">RA-2027-0000</div>
+      <button type="button" id="copyPersonalLinkBtn" class="btn btn--primary btn--sm btn--block">
+        Salin Link Undangan Personal
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modular JavaScript Files (Order Matters) -->
+  <script src="js/config.js"></script>
+  <script src="js/ornaments.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS — Desktop, Tablet, Mobile (iOS & Android Optimized)
+   ========================================================================== */
+
+/* Tablet Landscape & Below */
+@media (max-width: 1024px) {
+  .site-nav__links {
+    display: none;
+  }
+
+  .couple-grid {
+    gap: 2rem;
+  }
+
+  .location-grid,
+  .rsvp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-frame {
+    min-height: 330px;
+  }
+
+  .map-frame iframe {
+    min-height: 310px;
+  }
+}
+
+/* Tablet Portrait */
+@media (max-width: 820px) {
+  .couple-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 3rem;
+  }
+
+  .couple-ampersand {
+    padding-top: 0;
+    flex-direction: row;
+    gap: 1.25rem;
+  }
+
+  .couple-ampersand__line {
+    width: 64px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(185, 151, 91, 0.5), transparent);
+  }
+
+  .timeline::before {
+    left: 20px;
+    transform: none;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-left: 52px;
+  }
+
+  .timeline-item__dot {
+    left: 20px;
+    top: 28px;
+    transform: translate(-50%, 0);
+  }
+
+  .timeline-item--reverse .timeline-item__media,
+  .timeline-item--reverse .timeline-item__body {
+    order: initial;
+    text-align: left;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Gallery clean 2-column mobile/tablet rhythm */
+  .gallery-tile:nth-child(1),
+  .gallery-tile:nth-child(2),
+  .gallery-tile:nth-child(3),
+  .gallery-tile:nth-child(4),
+  .gallery-tile:nth-child(5),
+  .gallery-tile:nth-child(6) {
+    grid-column: span 6;
+    aspect-ratio: 4 / 5;
+  }
+
+  .gallery-tile:nth-child(1),
+  .gallery-tile:nth-child(6) {
+    grid-column: span 12;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 560px) {
+  .opening__frame {
+    min-height: 82svh;
+    padding: 2rem 1.25rem;
+  }
+
+  .opening__frame .balinese-corner {
+    width: 30px;
+    height: 30px;
+  }
+
+  .opening__names {
+    font-size: clamp(2.45rem, 11vw, 3.25rem);
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.35rem 0.75rem;
+  }
+
+  .countdown-box:nth-child(2)::after {
+    display: none;
+  }
+
+  .rsvp-row,
+  .attendance-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .event-card__actions {
+    flex-direction: column;
+  }
+
+  .event-card__actions .btn {
+    width: 100%;
+  }
+
+  .gallery-tile:nth-child(n) {
+    grid-column: span 12;
+    aspect-ratio: 4 / 3;
+  }
+
+  .slider-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero__meta {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem 0.9rem;
+  }
+
+  .balinese-corner {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav-qr-btn span {
+    display: none;
+  }
+}
