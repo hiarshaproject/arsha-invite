@@ -13,7 +13,7 @@ window.WEDDING_CONFIG = {
     title: 'Samadi & Anggreni — The Wedding',
     description:
       'Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam perayaan pernikahan kami di Denpasar, Bali.',
-    hashtags: '#SamadiAyundaInBali',
+    hashtags: '#SamadiAanggreniInBali',
     defaultGuestName: 'Tamu Undangan',
     guestCodePrefix: 'SA-2027'
   },
@@ -94,8 +94,8 @@ window.WEDDING_CONFIG = {
       dressCode: 'Dress Code: Ivory, Warm Beige & Olive Earth Tones',
       startISO: '2027-08-14T15:30:00+08:00',
       endISO: '2027-08-14T17:00:00+08:00',
-      calendarTitle: 'Wedding Ceremony — Samadi & Ayunda',
-      calendarDetails: 'Blessing & Vows Ceremony of Samadi Mahendra Putra & Ni Luh Anggreni in Denpasar, Bali.'
+      calendarTitle: 'Wedding Ceremony — Samadi & Anggreni',
+      calendarDetails: 'Blessing & Vows Ceremony of Made Samadi Wicaksana & Ni Luh Anggreni in Denpasar, Bali.'
     },
     {
       id: 'reception',
