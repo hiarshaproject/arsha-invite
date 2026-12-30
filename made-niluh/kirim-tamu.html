@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Link Tamu Undangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+  --bg-ivory: #faf3e6;                   /* Warna dasar krem */
+  --bg-card: #fffcf5;                    /* Latar kartu putih/krem */
+  --gold-primary: #b98932;               /* Aksen garis/border tombol */
+  --gold-dark: #8e6420;                  /* Judul kartu & label form */
+  --accent-green: #2c4324;               /* Judul utama & nama tamu */
+  --text-body: #3e3121;                  /* Warna teks isi */
+  --text-muted: #6f5d47;                 /* Warna teks keterangan/hint */
+  --border: rgba(185, 137, 50, 0.38);    /* Warna garis pinggir kartu/input */
+  --shadow: 0 12px 32px rgba(96, 68, 22, 0.12);
+}
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-body);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 250, 238, 0.92), transparent 48%),
+        linear-gradient(135deg, #efe4cf 0%, #faf3e6 55%, #e6d8be 100%);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 5vw, 2.3rem);
+      color: var(--accent-green);
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(185, 137, 50, 0.16);
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c9993c 0%, #9b7022 100%);
+      color: #fffdf7;
+      border-color: var(--gold-dark);
+    }
+
+    .btn-wa {
+      background: #1f8a4c;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fffaf0;
+      color: var(--gold-dark);
+      border-color: var(--gold-primary);
+    }
+
+    .btn-danger {
+      background: #fff5f5;
+      color: #b42318;
+      border-color: #f3c1be;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.75rem;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badge-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      background: rgba(44, 67, 36, 0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .guest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guest-item {
+      border: 1px solid rgba(185, 137, 50, 0.3);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fffaf1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guest-item.is-sent {
+      background: #f3f8f3;
+      border-color: rgba(44, 67, 36, 0.3);
+    }
+
+    .guest-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .guest-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--accent-green);
+    }
+
+    .guest-name-wrap input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent-green);
+      cursor: pointer;
+    }
+
+    .guest-url {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px dashed rgba(185, 137, 50, 0.35);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--accent-green);
+      color: #fffdf7;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 id="pageHeading">Generator Link Tamu Undangan</h1>
+      <p>Tambahkan, ubah, dan kirim link undangan personal untuk setiap tamu dengan mudah.</p>
+    </header>
+
+    <!-- 1. Pengaturan Link Dasar & Template Pesan -->
+    <section class="card">
+      <h2>1. Pengaturan Link &amp; Pesan WhatsApp</h2>
+      <div style="margin-bottom: 12px;">
+        <label for="baseUrlInput">URL Dasar Undangan</label>
+        <input type="url" id="baseUrlInput" placeholder="https://domain-anda.com/index.html" />
+        <p class="hint">Otomatis terisi ke halaman <code>index.html</code> undangan ini. Ubah jika undangan ditaruh di domain lain.</p>
+      </div>
+      <div>
+        <label for="messageTemplate">Template Pesan WhatsApp</label>
+        <textarea id="messageTemplate"></textarea>
+        <p class="hint">Gunakan <code>{nama}</code> untuk nama tamu dan <code>{link}</code> untuk tautan undangan otomatis.</p>
+      </div>
+    </section>
+
+    <!-- 2. Tambah Tamu -->
+    <section class="card">
+      <h2>2. Tambah Nama Tamu</h2>
+      <div class="grid-2">
+        <div>
+          <label for="singleGuestInput">Tambah 1 Tamu</label>
+          <input type="text" id="singleGuestInput" placeholder="Contoh: Bapak Putu & Keluarga" />
+          <div class="row-actions">
+            <button type="button" class="btn btn-gold" id="addSingleBtn">+ Tambah Tamu</button>
+          </div>
+        </div>
+        <div>
+          <label for="bulkGuestInput">Tambah Banyak Sekaligus (1 baris = 1 tamu)</label>
+          <textarea id="bulkGuestInput" placeholder="Bapak Wayan &amp; Keluarga&#10;Ni Komang Sari&#10;Putu Adi Pratama"></textarea>
+          <div class="row-actions">
+            <button type="button" class="btn btn-outline" id="addBulkBtn">+ Tambah Daftar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Daftar Tamu -->
+    <section class="card">
+      <div class="stats-bar">
+        <h2 style="margin-bottom: 0;">3. Daftar Tamu &amp; Kirim Link</h2>
+        <span class="badge-count" id="guestStats">0 tamu • 0 terkirim</span>
+      </div>
+
+      <div class="row-actions" style="margin-top: 0; margin-bottom: 12px;">
+        <input type="text" id="searchInput" placeholder="Cari nama tamu..." style="flex: 1; min-width: 180px;" />
+        <button type="button" class="btn btn-outline" id="copyAllLinksBtn">Salin Semua Link</button>
+        <button type="button" class="btn btn-danger" id="clearAllBtn">Hapus Semua</button>
+      </div>
+
+      <div class="guest-list" id="guestList"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Baca nama mempelai otomatis dari js/config.js -->
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const cfg = window.INVITATION_CONFIG || (typeof INVITATION_CONFIG !== "undefined" ? INVITATION_CONFIG : null);
+      const coupleLabel = cfg
+        ? `${cfg.couple.coverFirstName || "Mempelai"} & ${cfg.couple.coverSecondName || ""}`.trim()
+        : "Mempelai";
+      const displayDate = cfg && cfg.countdown ? cfg.countdown.displayDate : "";
+
+      const STORAGE_KEY_GUESTS = "undangan_guest_list_v1";
+      const STORAGE_KEY_SETTINGS = "undangan_guest_settings_v1";
+
+      const $ = (id) => document.getElementById(id);
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("is-show"), 2300);
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getDefaultBaseUrl() {
+        const url = new URL("index.html", window.location.href);
+        url.search = "";
+        url.hash = "";
+        return url.toString();
+      }
+
+      function getDefaultTemplate() {
+        return [
+          "Om Swastiastu,",
+          "Kepada Yth. Bapak/Ibu/Saudara/i",
+          "*{nama}*",
+          "",
+          "Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:",
+          "",
+          `*${coupleLabel}*`,
+          displayDate ? `Hari/Tanggal: ${displayDate}` : "",
+          "",
+          "Berikut tautan undangan online kami:",
+          "{link}",
+          "",
+          "Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.",
+          "Terima kasih.",
+          "Om Shanti, Shanti, Shanti, Om.",
+        ]
+          .filter((line, i, arr) => !(line === "" && arr[i - 1] === ""))
+          .join("\n");
+      }
+
+      function loadSettings() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS));
+          if (saved && typeof saved === "object") return saved;
+        } catch {}
+        return {};
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY_SETTINGS,
+            JSON.stringify({
+              baseUrl: $("baseUrlInput").value.trim(),
+              template: $("messageTemplate").value,
+            })
+          );
+        } catch {}
+      }
+
+      function loadGuests() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_GUESTS));
+          if (Array.isArray(saved)) return saved;
+        } catch {}
+        return [
+          { id: Date.now() + 1, name: "Bapak Putu & Keluarga", sent: false },
+          { id: Date.now() + 2, name: "Ni Komang Sari", sent: false },
+        ];
+      }
+
+      function saveGuests() {
+        try {
+          localStorage.setItem(STORAGE_KEY_GUESTS, JSON.stringify(guests));
+        } catch {}
+      }
+
+      function buildGuestUrl(name) {
+        const base = ($("baseUrlInput").value.trim() || getDefaultBaseUrl()).split("#")[0];
+        const sep = base.includes("?") ? "&" : "?";
+        return `${base}${sep}to=${encodeURIComponent(name.trim())}`;
+      }
+
+      function buildWhatsAppMessage(name) {
+        const link = buildGuestUrl(name);
+        return $("messageTemplate").value
+          .replace(/\{nama\}/g, name.trim())
+          .replace(/\{link\}/g, link);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch {
+          showToast("Gagal menyalin, silakan salin manual.");
+        }
+        ta.remove();
+      }
+
+      function renderGuests() {
+        const query = $("searchInput").value.trim().toLowerCase();
+        const filtered = guests.filter((g) => g.name.toLowerCase().includes(query));
+        const sentCount = guests.filter((g) => g.sent).length;
+        $("guestStats").textContent = `${guests.length} tamu • ${sentCount} terkirim`;
+
+        if (filtered.length === 0) {
+          $("guestList").innerHTML =
+            `<div class="empty-state">${guests.length === 0 ? "Belum ada tamu. Tambahkan nama tamu di atas." : "Nama tamu tidak ditemukan."}</div>`;
+          return;
+        }
+
+        $("guestList").innerHTML = filtered
+          .map((g) => {
+            const url = buildGuestUrl(g.name);
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(buildWhatsAppMessage(g.name))}`;
+            return `
+          <div class="guest-item ${g.sent ? "is-sent" : ""}" data-id="${g.id}">
+            <div class="guest-top">
+              <label class="guest-name-wrap" style="margin: 0; cursor: pointer;">
+                <input type="checkbox" class="js-toggle-sent" ${g.sent ? "checked" : ""} title="Tandai sudah dikirim" />
+                <span>${escapeHTML(g.name)}</span>
+              </label>
+              <div class="row-actions" style="margin-top: 0;">
+                <a class="btn btn-wa btn-sm js-send-wa" href="${escapeHTML(waUrl)}" target="_blank" rel="noopener">Kirim WA</a>
+                <button type="button" class="btn btn-gold btn-sm js-copy-link">Salin Link</button>
+                <button type="button" class="btn btn-outline btn-sm js-copy-msg">Salin Pesan</button>
+                <a class="btn btn-outline btn-sm" href="${escapeHTML(url)}" target="_blank" rel="noopener">Lihat</a>
+                <button type="button" class="btn btn-outline btn-sm js-edit">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm js-delete">Hapus</button>
+              </div>
+            </div>
+            <div class="guest-url">${escapeHTML(url)}</div>
+          </div>`;
+          })
+          .join("");
+      }
+
+      // Init
+      $("pageHeading").textContent = `Generator Link Tamu — ${coupleLabel}`;
+      const settings = loadSettings();
+      $("baseUrlInput").value = settings.baseUrl || getDefaultBaseUrl();
+      $("messageTemplate").value = settings.template || getDefaultTemplate();
+
+      let guests = loadGuests();
+      renderGuests();
+
+      // Events
+      $("baseUrlInput").addEventListener("input", () => {
+        saveSettings();
+        renderGuests();
+      });
+
+      $("messageTemplate").addEventListener("input", () => {
+        saveSettings();
+        renderGuests();
+      });
+
+      $("addSingleBtn").addEventListener("click", () => {
+        const name = $("singleGuestInput").value.trim();
+        if (!name) {
+          showToast("Masukkan nama tamu terlebih dahulu.");
+          return;
+        }
+        guests.unshift({ id: Date.now(), name, sent: false });
+        saveGuests();
+        $("singleGuestInput").value = "";
+        renderGuests();
+        showToast("Tamu berhasil ditambahkan!");
+      });
+
+      $("singleGuestInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          $("addSingleBtn").click();
+        }
+      });
+
+      $("addBulkBtn").addEventListener("click", () => {
+        const lines = $("bulkGuestInput").value
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (lines.length === 0) {
+          showToast("Tempel minimal 1 nama tamu.");
+          return;
+        }
+        const now = Date.now();
+        lines.reverse().forEach((name, idx) => {
+          guests.unshift({ id: now + idx, name, sent: false });
+        });
+        saveGuests();
+        $("bulkGuestInput").value = "";
+        renderGuests();
+        showToast(`${lines.length} tamu ditambahkan!`);
+      });
+
+      $("searchInput").addEventListener("input", renderGuests);
+
+      $("copyAllLinksBtn").addEventListener("click", () => {
+        if (guests.length === 0) {
+          showToast("Daftar tamu masih kosong.");
+          return;
+        }
+        const text = guests.map((g) => `${g.name}: ${buildGuestUrl(g.name)}`).join("\n");
+        copyText(text, "Semua link tamu berhasil disalin!");
+      });
+
+      $("clearAllBtn").addEventListener("click", () => {
+        if (guests.length === 0) return;
+        if (confirm("Yakin ingin menghapus seluruh daftar tamu?")) {
+          guests = [];
+          saveGuests();
+          renderGuests();
+          showToast("Daftar tamu dikosongkan.");
+        }
+      });
+
+      $("guestList").addEventListener("click", (e) => {
+        const item = e.target.closest(".guest-item");
+        if (!item) return;
+        const id = Number(item.dataset.id);
+        const guest = guests.find((g) => g.id === id);
+        if (!guest) return;
+
+        if (e.target.closest(".js-copy-link")) {
+          copyText(buildGuestUrl(guest.name), `Link untuk ${guest.name} disalin!`);
+        } else if (e.target.closest(".js-copy-msg")) {
+          copyText(buildWhatsAppMessage(guest.name), `Pesan WA untuk ${guest.name} disalin!`);
+        } else if (e.target.closest(".js-send-wa")) {
+          guest.sent = true;
+          saveGuests();
+          setTimeout(renderGuests, 100);
+        } else if (e.target.closest(".js-edit")) {
+          const updated = prompt("Ubah nama tamu:", guest.name);
+          if (updated && updated.trim()) {
+            guest.name = updated.trim();
+            saveGuests();
+            renderGuests();
+            showToast("Nama tamu diperbarui.");
+          }
+        } else if (e.target.closest(".js-delete")) {
+          guests = guests.filter((g) => g.id !== id);
+          saveGuests();
+          renderGuests();
+          showToast("Tamu dihapus.");
+        }
+      });
+
+      $("guestList").addEventListener("change", (e) => {
+        if (!e.target.classList.contains("js-toggle-sent")) return;
+        const item = e.target.closest(".guest-item");
+        const id = Number(item.dataset.id);
+        const guest = guests.find((g) => g.id === id);
+        if (!guest) return;
+        guest.sent = e.target.checked;
+        saveGuests();
+        renderGuests();
+      });
+    })();
+  </script>
+</body>
+</html>
