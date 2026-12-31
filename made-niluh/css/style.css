@@ -219,7 +219,7 @@ body.is-locked .frame-outer-border {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(10px, 1.8vh, 16px) 14px clamp(12px, 2vh, 18px);
+  padding: clamp(18px, 2.6vh, 26px) 22px clamp(20px, 3vh, 28px);
   overflow: hidden;
 }
 
@@ -237,21 +237,21 @@ body.is-locked .frame-outer-border {
 }
 
 .corner-ornament--tl {
-  top: 8px;
-  left: 8px;
+  top: 0px;
+  left: 0px;
 }
 
 .corner-ornament--tr {
-  top: 8px;
-  right: 8px;
+  top: 0px;
+  right: 0px;
   transform: scaleX(-1);
 }
 
 .cover-border-frame {
   position: absolute;
-  inset: 9px;
+  inset: 0px;
   border: 1px solid rgba(185, 137, 50, 0.5);
-  border-radius: 10px;
+  border-radius: 0px;
   pointer-events: none;
   z-index: 2;
 }
@@ -259,9 +259,9 @@ body.is-locked .frame-outer-border {
 .cover-border-frame::after {
   content: "";
   position: absolute;
-  inset: 4px;
+  inset: 5px;
   border: 1px solid rgba(185, 137, 50, 0.25);
-  border-radius: 7px;
+  border-radius: 0px;
 }
 
 .side-lace {
@@ -606,7 +606,7 @@ body.is-locked .frame-outer-border {
  * ===================================================================== */
 .floral-corner {
   position: absolute;
-  bottom: 4px;
+  bottom: 0px;
   width: clamp(64px, 10.6vh, 96px);
   height: auto;
   pointer-events: none;
@@ -615,19 +615,19 @@ body.is-locked .frame-outer-border {
 }
 
 .floral-corner--left {
-  left: 4px;
+  left: 0px;
 }
 
 .floral-corner--right {
-  right: 4px;
+  right: 0px;
   transform: scaleX(-1);
 }
 
 .cover-bottom-bar {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 9px;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
   height: 10px;
   border-top: 1px solid rgba(185, 137, 50, 0.5);
   border-bottom: 2px solid rgba(185, 137, 50, 0.55);
