@@ -67,14 +67,14 @@
   --shadow-soft: 0 12px 34px rgba(102, 73, 24, 0.12);
   --shadow-frame: 0 24px 60px rgba(64, 43, 14, 0.2);
 
-  /* Posisi tulisan cover */
+  /* Posisi & jarak tulisan cover */
   --pos-subtitle: 0px;
   --pos-names: 0px;
   --pos-bottom: 0px;
-  --cover-gap: 10px;
+  --cover-gap: 8px;
   --cover-amp-gap: 2px;
-  --cover-date-gap: 14px;
-  --cover-guest-gap: 16px;
+  --cover-date-gap: 12px;
+  --cover-guest-gap: 14px;
   --arch-photo-height: clamp(190px, 34vh, 325px);
 }
 
@@ -229,7 +229,8 @@ body.is-locked .frame-outer-border {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: clamp(8px, 1.4vh, 14px);
   padding: clamp(14px, 2.2vh, 22px) 20px clamp(16px, 2.6vh, 24px);
   overflow: hidden;
 }
@@ -312,11 +313,12 @@ body.is-locked .frame-outer-border {
 .cover-hero {
   position: relative;
   z-index: 4;
+  flex: 0 0 auto;
   padding-top: clamp(6px, 1.6vh, 18px);
+  margin-bottom: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  flex-shrink: 0;
 }
 
 .arch-crest {
@@ -398,20 +400,28 @@ body.is-locked .frame-outer-border {
 .cover-content {
   position: relative;
   z-index: 7;
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
+  margin-top: 0;
+  padding: 4px 14px 0;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-items: center;
+  justify-content: space-evenly;
+  gap: clamp(6px, 1.1vh, 12px);
   text-align: center;
-  gap: var(--cover-gap);
-  margin-top: calc(-1 * clamp(14px, 2.4vh, 24px));
-  padding: 0 18px;
+}
+
+.cover-top,
+.cover-couple-serif,
+.cover-bottom {
+  position: static;
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
 }
 
 .cover-top {
-  align-self: start;
   text-align: center;
   transform: translateY(var(--pos-subtitle));
 }
@@ -419,78 +429,86 @@ body.is-locked .frame-outer-border {
 .cover-subtitle {
   margin: 0;
   font-family: var(--font-script);
-  font-size: clamp(1.45rem, 3.2vh, 2.05rem);
-  line-height: 1.35;
+  font-size: clamp(1.3rem, 2.8vh, 1.85rem);
+  line-height: 1.25;
+  letter-spacing: 0.03em;
   color: var(--gold-dark);
-  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+  text-shadow:
+    0 1px 0 rgba(255, 250, 240, 0.9),
+    0 2px 10px rgba(255, 250, 240, 0.75);
 }
 
 .cover-couple-serif {
-  align-self: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 0;
+  gap: 0;
   font-family: var(--font-script);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.08;
   text-align: center;
   color: var(--accent-green);
-  text-shadow: 0 2px 8px rgba(74, 52, 22, 0.45);
+  text-shadow:
+    0 1px 0 rgba(255, 250, 240, 0.85),
+    0 4px 14px rgba(250, 243, 230, 0.75);
   transform: translateY(var(--pos-names));
 }
 
 .cover-name-line {
   display: block;
-  font-size: clamp(2.05rem, 5vh, 3.15rem);
-  line-height: 1.18;
+  font-size: clamp(1.85rem, 4.4vh, 2.85rem);
+  line-height: 1.05;
   letter-spacing: 0.01em;
-  padding-block: 0.06em;
+  padding-block: 0;
 }
 
 .cover-amp-serif {
   display: block;
-  font-size: clamp(1.5rem, 3.8vh, 2.3rem);
-  line-height: 1.12;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.4vh, 1.6rem);
+  line-height: 1;
+  color: var(--gold-dark);
   margin-block: var(--cover-amp-gap);
 }
 
 .cover-bottom {
-  align-self: end;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: clamp(6px, 1vh, 10px);
   text-align: center;
   width: 100%;
   transform: translateY(var(--pos-bottom));
 }
 
 .cover-date {
-  margin: 0 0 var(--cover-date-gap);
-  font-family: var(--font-script);
-  font-size: clamp(1.15rem, 2.5vh, 1.45rem);
-  font-weight: 400;
-  line-height: 1.35;
-  letter-spacing: 0.01em;
-  color: var(--accent-green);
-  text-shadow: 0 1px 6px rgba(74, 52, 22, 0.45);
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.88rem, 1.8vh, 1.08rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  color: var(--text-body);
+  text-shadow: 0 1px 8px rgba(255, 250, 240, 0.9);
 }
 
 /* =====================================================================
  *  [08] COVER - SAPAAN & KOTAK NAMA TAMU
  * ===================================================================== */
 .cover-guest-wrap {
-  width: min(82%, 280px);
-  margin: 0 auto var(--cover-guest-gap);
+  width: min(86%, 296px);
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 4px;
 }
 
 .cover-guest-heading {
   width: 100%;
   text-align: center;
-  margin-bottom: clamp(4px, 0.8vh, 7px);
+  margin-bottom: 4px;
 }
 
 .cover-guest-label,
@@ -500,31 +518,35 @@ body.is-locked .frame-outer-border {
   font-size: clamp(0.65rem, 1.25vh, 0.74rem);
   font-weight: 400;
   line-height: 1.45;
+  letter-spacing: 0.03em;
   text-align: center;
-  color: #1f1e1c;
+  color: var(--text-body);
+  text-shadow: 0 1px 6px rgba(255, 250, 240, 0.9);
 }
 
 .cover-guest-box {
   width: 100%;
-  min-height: clamp(46px, 7vh, 62px);
-  padding: clamp(9px, 1.4vh, 13px) 16px;
-  background: #5b5753;
+  min-height: clamp(40px, 5.8vh, 52px);
+  padding: 7px 14px;
+  background: rgba(62, 49, 33, 0.84);
+  border: 1px solid rgba(226, 190, 108, 0.65);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px rgba(45, 38, 30, 0.14);
+  box-shadow: 0 8px 20px rgba(45, 38, 30, 0.18);
+  backdrop-filter: blur(4px);
 }
 
 .cover-guest-name {
   margin: 0;
   font-family: var(--font-cover-serif);
   font-size: clamp(0.85rem, 1.7vh, 1.02rem);
-  font-weight: 400;
-  letter-spacing: 0.05em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   line-height: 1.35;
   text-align: center;
-  color: #ffffff;
+  color: #fffaf0;
   word-break: break-word;
 }
 
@@ -541,7 +563,8 @@ body.is-locked .frame-outer-border {
   border: none;
   cursor: pointer;
   padding: 0 10px;
-  margin-bottom: clamp(4px, 0.8vh, 7px);
+  margin-top: 2px;
+  margin-bottom: 0;
   transition: transform 0.25s ease;
 }
 
@@ -599,7 +622,8 @@ body.is-locked .frame-outer-border {
   justify-content: center;
   position: relative;
   z-index: 7;
-  flex-shrink: 0;
+  flex: 0 0 auto;
+  margin-top: -2px;
 }
 
 .cover-scroll-hint svg {
@@ -671,8 +695,7 @@ body.is-locked .frame-outer-border {
 
 .cover-card.is-no-hero .cover-content {
   margin-top: 0;
-  grid-template-rows: auto auto auto;
-  align-content: end;
+  justify-content: flex-end;
   padding: 36px 22px 26px;
 }
 
@@ -1589,9 +1612,9 @@ body.is-locked .floating-nav {
 /* =====================================================================
  *  [23] RESPONSIF LAPTOP, DESKTOP & HP LAYAR PENDEK
  * ===================================================================== */
-@media (max-height: 700px) {
+@media (max-height: 760px) {
   :root {
-    --arch-photo-height: clamp(145px, 27vh, 210px);
+    --arch-photo-height: clamp(135px, 24vh, 210px);
     --cover-gap: 6px;
     --cover-date-gap: 8px;
     --cover-guest-gap: 10px;
