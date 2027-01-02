@@ -28,6 +28,11 @@
  *  [23] RESPONSIF LAPTOP, DESKTOP & HP LAYAR PENDEK
  * =====================================================================
  */
+/**
+ * =====================================================================
+ *  STYLE.CSS - GAYA & TEMA UNDANGAN ONLINE ADAT BALI
+ * =====================================================================
+ */
 
 /* =====================================================================
  *  [01] PALET WARNA, FONT & POSISI TULISAN COVER (:root)
@@ -62,18 +67,15 @@
   --shadow-soft: 0 12px 34px rgba(102, 73, 24, 0.12);
   --shadow-frame: 0 24px 60px rgba(64, 43, 14, 0.2);
 
-  /* ===============================================================
-   *  POSISI TULISAN COVER - ubah angka di sini saja
-   *  Positif = turun, negatif = naik. Contoh: -12px
-   * =============================================================== */
-  --pos-subtitle: 0px;        /* "The Wedding Of" */
-  --pos-names: 0px;           /* Nama pengantin */
-  --pos-bottom: 0px;          /* Tanggal, tamu, tombol */
-  --cover-gap: 10px;          /* Jarak antar grup atas, tengah, bawah */
-  --cover-amp-gap: 2px;       /* Jarak nama ke simbol & */
-  --cover-date-gap: 14px;     /* Jarak tanggal ke kotak tamu */
-  --cover-guest-gap: 16px;    /* Jarak kotak tamu ke tombol */
-  --arch-photo-height: clamp(205px, 37.5vh, 340px); /* Tinggi foto arch */
+  /* Posisi tulisan cover */
+  --pos-subtitle: 0px;
+  --pos-names: 0px;
+  --pos-bottom: 0px;
+  --cover-gap: 10px;
+  --cover-amp-gap: 2px;
+  --cover-date-gap: 14px;
+  --cover-guest-gap: 16px;
+  --arch-photo-height: clamp(190px, 34vh, 325px);
 }
 
 /* =====================================================================
@@ -149,9 +151,7 @@ a {
 
 .frame-outer-border {
   position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 50%;
+  inset: 0 auto 0 50%;
   transform: translateX(-50%);
   width: 100%;
   max-width: var(--frame-max-width);
@@ -165,6 +165,14 @@ body.is-locked .frame-outer-border {
   display: none;
 }
 
+.petals-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  overflow: hidden;
+}
+
 /* =====================================================================
  *  [04] COVER - LAYAR & BACKGROUND FOTO (cov.jpg)
  * ===================================================================== */
@@ -175,6 +183,7 @@ body.is-locked .frame-outer-border {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
   overflow-y: auto;
   overflow-x: hidden;
   background:
@@ -195,8 +204,9 @@ body.is-locked .frame-outer-border {
   position: relative;
   width: 100%;
   max-width: var(--frame-max-width);
+  height: 100dvh;
   min-height: 100dvh;
-  margin: auto;
+  margin: 0 auto;
   background-color: var(--bg-ivory);
   background-image:
     linear-gradient(
@@ -215,11 +225,12 @@ body.is-locked .frame-outer-border {
 .cover-inner {
   position: relative;
   width: 100%;
-  min-height: 100dvh;
+  height: 100%;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(18px, 2.6vh, 26px) 22px clamp(20px, 3vh, 28px);
+  padding: clamp(14px, 2.2vh, 22px) 20px clamp(16px, 2.6vh, 24px);
   overflow: hidden;
 }
 
@@ -237,31 +248,31 @@ body.is-locked .frame-outer-border {
 }
 
 .corner-ornament--tl {
-  top: 0px;
-  left: 0px;
+  top: 0;
+  left: 0;
 }
 
 .corner-ornament--tr {
-  top: 0px;
-  right: 0px;
+  top: 0;
+  right: 0;
   transform: scaleX(-1);
 }
 
 .cover-border-frame {
   position: absolute;
-  inset: 0px;
-  border: 1px solid rgba(185, 137, 50, 0.5);
-  border-radius: 0px;
+  inset: 0;
+  border: 1px solid rgba(185, 137, 50, 0.55);
+  border-radius: 0;
   pointer-events: none;
-  z-index: 2;
+  z-index: 4;
 }
 
 .cover-border-frame::after {
   content: "";
   position: absolute;
   inset: 5px;
-  border: 1px solid rgba(185, 137, 50, 0.25);
-  border-radius: 0px;
+  border: 1px solid rgba(185, 137, 50, 0.28);
+  border-radius: 0;
 }
 
 .side-lace {
@@ -301,7 +312,7 @@ body.is-locked .frame-outer-border {
 .cover-hero {
   position: relative;
   z-index: 4;
-  padding-top: clamp(8px, 2vh, 22px);
+  padding-top: clamp(6px, 1.6vh, 18px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -349,8 +360,8 @@ body.is-locked .frame-outer-border {
 .arch-bottom-curve {
   position: relative;
   width: 118%;
-  height: clamp(34px, 5.4vh, 52px);
-  margin-top: calc(-1 * clamp(22px, 3.6vh, 34px));
+  height: clamp(32px, 5vh, 48px);
+  margin-top: calc(-1 * clamp(20px, 3.2vh, 32px));
   z-index: 5;
   background: var(--bg-ivory);
   background-image: linear-gradient(180deg, rgba(252, 246, 234, 0.96), rgba(250, 243, 230, 0.92));
@@ -368,7 +379,7 @@ body.is-locked .frame-outer-border {
   height: auto;
   pointer-events: none;
   z-index: 8;
-  bottom: calc(-1 * clamp(30px, 5vh, 48px));
+  bottom: calc(-1 * clamp(28px, 4.6vh, 44px));
   filter: drop-shadow(0 5px 10px rgba(72, 50, 16, 0.14));
 }
 
@@ -383,24 +394,22 @@ body.is-locked .frame-outer-border {
 
 /* =====================================================================
  *  [07] COVER - TEKS "The Wedding Of", NAMA MEMPELAI & TANGGAL
- *  Susunan: subtitle di atas, nama di tengah, sisanya di bawah.
- *  Posisi diatur lewat variabel --pos-* di bagian [01].
  * ===================================================================== */
 .cover-content {
   position: relative;
   z-index: 7;
   flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-rows: auto 1fr auto;
   align-items: center;
   justify-items: center;
   text-align: center;
   gap: var(--cover-gap);
-  margin-top: calc(-1 * clamp(16px, 2.8vh, 28px));
+  margin-top: calc(-1 * clamp(14px, 2.4vh, 24px));
   padding: 0 18px;
 }
 
-/* Grup atas */
 .cover-top {
   align-self: start;
   text-align: center;
@@ -416,7 +425,6 @@ body.is-locked .frame-outer-border {
   text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
 }
 
-/* Grup tengah: nama pasangan */
 .cover-couple-serif {
   align-self: center;
   display: flex;
@@ -434,20 +442,19 @@ body.is-locked .frame-outer-border {
 
 .cover-name-line {
   display: block;
-  font-size: clamp(2.15rem, 5.4vh, 3.25rem);
-  line-height: 1.2;
+  font-size: clamp(2.05rem, 5vh, 3.15rem);
+  line-height: 1.18;
   letter-spacing: 0.01em;
-  padding-block: 0.08em;
+  padding-block: 0.06em;
 }
 
 .cover-amp-serif {
   display: block;
-  font-size: clamp(1.6rem, 4vh, 2.4rem);
-  line-height: 1.15;
+  font-size: clamp(1.5rem, 3.8vh, 2.3rem);
+  line-height: 1.12;
   margin-block: var(--cover-amp-gap);
 }
 
-/* Grup bawah: tanggal, tamu, tombol */
 .cover-bottom {
   align-self: end;
   display: flex;
@@ -461,7 +468,7 @@ body.is-locked .frame-outer-border {
 .cover-date {
   margin: 0 0 var(--cover-date-gap);
   font-family: var(--font-script);
-  font-size: clamp(1.2rem, 2.6vh, 1.5rem);
+  font-size: clamp(1.15rem, 2.5vh, 1.45rem);
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: 0.01em;
@@ -483,7 +490,7 @@ body.is-locked .frame-outer-border {
 .cover-guest-heading {
   width: 100%;
   text-align: center;
-  margin-bottom: clamp(4px, 0.9vh, 8px);
+  margin-bottom: clamp(4px, 0.8vh, 7px);
 }
 
 .cover-guest-label,
@@ -499,8 +506,8 @@ body.is-locked .frame-outer-border {
 
 .cover-guest-box {
   width: 100%;
-  min-height: clamp(48px, 7.6vh, 66px);
-  padding: clamp(10px, 1.6vh, 14px) 16px;
+  min-height: clamp(46px, 7vh, 62px);
+  padding: clamp(9px, 1.4vh, 13px) 16px;
   background: #5b5753;
   border-radius: 10px;
   display: flex;
@@ -534,7 +541,7 @@ body.is-locked .frame-outer-border {
   border: none;
   cursor: pointer;
   padding: 0 10px;
-  margin-bottom: clamp(4px, 0.9vh, 8px);
+  margin-bottom: clamp(4px, 0.8vh, 7px);
   transition: transform 0.25s ease;
 }
 
@@ -606,7 +613,7 @@ body.is-locked .frame-outer-border {
  * ===================================================================== */
 .floral-corner {
   position: absolute;
-  bottom: 0px;
+  bottom: 0;
   width: clamp(64px, 10.6vh, 96px);
   height: auto;
   pointer-events: none;
@@ -615,24 +622,24 @@ body.is-locked .frame-outer-border {
 }
 
 .floral-corner--left {
-  left: 0px;
+  left: 0;
 }
 
 .floral-corner--right {
-  right: 0px;
+  right: 0;
   transform: scaleX(-1);
 }
 
 .cover-bottom-bar {
   position: absolute;
-  left: 0px;
-  right: 0px;
-  bottom: 0px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: 10px;
-  border-top: 1px solid rgba(185, 137, 50, 0.5);
-  border-bottom: 2px solid rgba(185, 137, 50, 0.55);
+  border-top: 1px solid rgba(185, 137, 50, 0.55);
+  border-bottom: 2px solid rgba(185, 137, 50, 0.6);
   pointer-events: none;
-  z-index: 3;
+  z-index: 5;
 }
 
 /* =====================================================================
@@ -1404,13 +1411,13 @@ textarea.form-control {
 }
 
 .wish-item {
-  background: var(--bg-ivory-soft);
-  border: 1px solid rgba(185, 137, 50, 0.28);
-  border-radius: 12px;
   padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-ivory-soft);
+  border: 1px solid rgba(185, 137, 50, 0.25);
 }
 
-.wish-header {
+.wish-item__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1418,94 +1425,72 @@ textarea.form-control {
   margin-bottom: 4px;
 }
 
-.wish-name {
-  font-size: 0.86rem;
+.wish-item__name {
   font-weight: 700;
+  font-size: 0.86rem;
   color: var(--accent-green);
 }
 
-.wish-badge {
-  font-size: 0.68rem;
+.wish-item__badge {
+  font-size: 0.72rem;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 999px;
-  white-space: nowrap;
-}
-
-.wish-badge--hadir {
-  background: rgba(44, 67, 36, 0.12);
-  color: var(--accent-green);
-}
-
-.wish-badge--tidak {
-  background: rgba(142, 100, 32, 0.14);
+  background: rgba(185, 137, 50, 0.16);
   color: var(--gold-dark);
 }
 
-.wish-message {
+.wish-item__message {
   font-size: 0.82rem;
   line-height: 1.55;
-  color: var(--text-body);
-  margin-bottom: 4px;
-}
-
-.wish-time {
-  font-size: 0.7rem;
-  color: var(--text-soft);
+  color: var(--text-muted);
 }
 
 /* =====================================================================
  *  [21] SECTION: PENUTUP & FOOTER
  * ===================================================================== */
 .closing-photo {
-  width: 148px;
-  height: 148px;
-  margin: 0 auto 18px;
-  border-radius: 50%;
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 20px;
+  border-radius: 999px;
   padding: 4px;
-  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
-  box-shadow: 0 10px 24px rgba(102, 73, 24, 0.18);
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-dark));
+  box-shadow: var(--shadow-soft);
 }
 
 .closing-photo img {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  border: 3px solid var(--bg-ivory);
   object-fit: cover;
-  object-position: center 22%;
+  border-radius: 999px;
+  border: 3px solid var(--bg-ivory);
 }
 
 .closing-greeting {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--gold-dark);
-  margin: 14px 0 8px;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--accent-green);
+  margin: 12px 0 6px;
 }
 
 .closing-names {
-  font-family: var(--font-script);
-  font-size: 2.9rem;
-  line-height: 1.25;
-  color: var(--accent-green);
-  margin-bottom: 10px;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+  margin-bottom: 8px;
 }
 
 .closing-hashtag {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold-dark);
-  margin-bottom: 24px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
 }
 
 .footer-note {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-soft);
-  padding-top: 12px;
-  border-top: 1px solid rgba(185, 137, 50, 0.2);
 }
 
 /* =====================================================================
@@ -1513,32 +1498,23 @@ textarea.form-control {
  * ===================================================================== */
 .floating-nav {
   position: fixed;
-  bottom: 14px;
   left: 50%;
-  transform: translateX(-50%) translateY(90px);
-  width: calc(100% - 28px);
-  max-width: calc(var(--frame-max-width) - 28px);
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  padding: 8px 10px;
-  background: rgba(255, 250, 240, 0.94);
-  border: 1px solid rgba(185, 137, 50, 0.45);
-  border-radius: 999px;
-  box-shadow: 0 10px 28px rgba(72, 48, 16, 0.22);
-  backdrop-filter: blur(8px);
+  bottom: 14px;
+  transform: translateX(-50%);
   z-index: 60;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.4s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(253, 249, 241, 0.94);
+  border: 1px solid rgba(185, 137, 50, 0.45);
+  box-shadow: 0 10px 26px rgba(64, 43, 14, 0.18);
+  backdrop-filter: blur(8px);
 }
 
-.floating-nav.is-visible {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-  pointer-events: auto;
+body.is-locked .floating-nav {
+  display: none;
 }
 
 .floating-nav a {
@@ -1546,142 +1522,88 @@ textarea.form-control {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 4px 10px;
+  padding: 6px 10px;
   border-radius: 999px;
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 600;
   color: var(--text-muted);
-  transition:
-    color 0.2s ease,
-    background 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.floating-nav a svg {
+.floating-nav a.is-active,
+.floating-nav a:hover {
+  background: rgba(185, 137, 50, 0.18);
+  color: var(--accent-green);
+}
+
+.floating-nav svg {
   width: 17px;
   height: 17px;
 }
 
-.floating-nav a:focus {
-  outline: none;
-}
-
-.floating-nav a:focus-visible {
-  outline: 2px solid var(--gold-primary);
-  outline-offset: 2px;
-}
-
-.floating-nav a:hover,
-.floating-nav a.is-active {
-  color: var(--gold-dark);
-  background: rgba(185, 137, 50, 0.14);
-}
-
 .music-btn {
   position: fixed;
-  right: max(14px, calc(50% - var(--frame-max-width) / 2 + 14px));
-  bottom: 92px;
-  width: 42px;
-  height: 42px;
+  right: 18px;
+  bottom: 84px;
+  z-index: 65;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 1.5px solid var(--gold-dark);
-  background: rgba(255, 250, 240, 0.94);
-  color: var(--gold-dark);
+  border: 1px solid var(--gold-dark);
+  background: linear-gradient(135deg, #c9993c 0%, #9b7022 100%);
+  color: #fffdf7;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 65;
-  box-shadow: 0 8px 20px rgba(72, 48, 16, 0.22);
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 0.35s ease,
-    transform 0.2s ease;
-}
-
-.music-btn.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.music-btn:hover {
-  transform: scale(1.06);
+  box-shadow: 0 8px 20px rgba(102, 73, 24, 0.24);
 }
 
 .music-btn__icon {
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
 }
 
 .toast {
   position: fixed;
-  bottom: 84px;
   left: 50%;
-  transform: translateX(-50%) translateY(20px);
+  bottom: 86px;
+  transform: translate(-50%, 16px);
+  z-index: 300;
+  padding: 10px 18px;
+  border-radius: 999px;
   background: var(--accent-green);
   color: #fffdf7;
-  padding: 9px 18px;
-  border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  white-space: nowrap;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
   opacity: 0;
   pointer-events: none;
-  z-index: 250;
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.toast.is-show {
+.toast.is-visible {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  transform: translate(-50%, 0);
 }
 
 /* =====================================================================
  *  [23] RESPONSIF LAPTOP, DESKTOP & HP LAYAR PENDEK
  * ===================================================================== */
-@media (min-width: 768px) {
-  .cover-screen {
-    padding: 14px;
-  }
-
-  .cover-card {
-    width: min(430px, 92vw);
-    min-height: 0;
-    height: min(860px, calc(100dvh - 28px));
-    border-radius: 18px;
-    box-shadow: 0 28px 70px rgba(64, 43, 14, 0.24);
+@media (max-height: 700px) {
+  :root {
+    --arch-photo-height: clamp(145px, 27vh, 210px);
+    --cover-gap: 6px;
+    --cover-date-gap: 8px;
+    --cover-guest-gap: 10px;
   }
 
   .cover-inner {
-    min-height: 100%;
-    height: 100%;
-  }
-
-  .cover-border-frame {
-    border-radius: 12px;
+    padding: 10px 16px 12px;
   }
 }
 
-@media (max-height: 620px) {
+@media (min-width: 768px) {
   .cover-card {
-    height: auto;
-    min-height: 580px;
-  }
-
-  .arch-photo-wrap {
-    width: 225px;
-    height: 195px;
-  }
-
-  .floral-side {
-    width: 72px;
-    bottom: -28px;
-  }
-
-  .floral-corner {
-    width: 60px;
+    border-radius: var(--border-radius-card);
   }
 }
