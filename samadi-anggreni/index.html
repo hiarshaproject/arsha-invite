@@ -48,11 +48,9 @@
   <!-- =====================================================================
        1. OPENING PAGE — Full-Screen Prewedding Video / Cinematic Cover
        ===================================================================== -->
-  <div id="openingCover" class="opening" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+<div id="openingCover" class="opening" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
     <div class="opening__media">
-      <!-- Fallback poster dengan gerakan sinematik Ken Burns -->
       <img id="openingPoster" class="opening__poster" src="assets/images/hero-prewedding.jpg" alt="Made and Ni Luh prewedding at Denpasar pavilion">
-      <!-- Video prewedding (aktif otomatis jika enableVideoFile = true di js/config.js) -->
       <video id="openingVideo" class="opening__video" autoplay muted loop playsinline poster="assets/images/hero-prewedding.jpg" aria-hidden="true"></video>
     </div>
     <div class="opening__overlay"></div>
@@ -71,7 +69,9 @@
         </h1>
         <div class="ornament-divider ornament-divider--light" data-ornament="divider"></div>
         <p class="opening__date">
-          <span data-bind="displayDate">Saturday, 14 August 2027</span> &bull; <span data-bind="displayLocationShort">Denpasar, Bali</span>
+          <span data-bind="displayDate">Saturday, 14 August 2027</span>
+          <span class="opening__date-dot" aria-hidden="true">&bull;</span>
+          <span data-bind="displayLocationShort">Denpasar, Bali</span>
         </p>
       </div>
 
@@ -88,7 +88,6 @@
       </div>
     </div>
   </div>
-
   <!-- =====================================================================
        STICKY MINIMAL NAVIGATION (Appears after opening cover)
        ===================================================================== -->
